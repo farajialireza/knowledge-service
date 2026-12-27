@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 API_DESCRIPTION = """\
 AI knowledge base backend. Currently exposes the admin document ingestion
-pipeline: upload a file (PDF/DOCX/XLSX/CSV), and the service extracts,
+pipeline: upload a file (PDF/DOCX/XLSX/CSV/TXT), and the service extracts,
 normalizes, chunks and embeds it asynchronously into PostgreSQL/pgvector.
 
 Interactive docs live at `/docs`; full pipeline documentation is in

@@ -42,7 +42,7 @@ Upload a document and start asynchronous ingestion.
 
 **Request**: `multipart/form-data` with a single `file` field.
 
-**Supported types** (by extension): `.pdf`, `.docx`, `.xlsx`, `.csv`.
+**Supported types** (by extension): `.pdf`, `.docx`, `.xlsx`, `.csv`, `.txt`.
 The maximum file size is set by `MAX_UPLOAD_MB` (default 50 MB).
 
 **What happens next** (in the background):
@@ -70,7 +70,7 @@ Poll `GET /documents/{document_id}` until `status` becomes
             "description": "Exact same file bytes were uploaded before — reusing the existing document.",
         },
         413: {"description": "File exceeds the configured MAX_UPLOAD_MB limit.", "content": {"application/json": {"example": {"detail": "File too large"}}}},
-        415: {"description": "Unsupported file type.", "content": {"application/json": {"example": {"detail": "Unsupported file type '.txt'. Supported: .csv, .docx, .pdf, .xlsx"}}}},
+        415: {"description": "Unsupported file type.", "content": {"application/json": {"example": {"detail": "Unsupported file type '.rtf'. Supported: .csv, .docx, .pdf, .txt, .xlsx"}}}},
         500: {"description": "Unexpected server error (details are logged server-side, never exposed).", "content": {"application/json": {"example": {"detail": "Internal server error"}}}},
     },
 )

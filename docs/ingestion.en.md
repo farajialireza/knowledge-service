@@ -36,6 +36,7 @@ Interactive Swagger UI: `GET /docs`.
   | `.docx`   | `application/vnd.openxmlformats-officedocument-wordprocessingml.document` |
   | `.xlsx`   | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` |
   | `.csv`    | `text/csv` |
+  | `.txt`    | `text/plain` |
 
 - **Size limit**: `MAX_UPLOAD_MB` (default 50 MB), enforced while streaming.
 - **Responses**:
@@ -136,7 +137,9 @@ leave a document retrievable as `active`.
   PDF → paragraphs with page numbers (pypdf); DOCX → headings (styles
   `Heading 1–6`, `Title`), paragraphs and tables in document order
   (python-docx); XLSX → one table block per non-empty sheet, section = sheet
-  name (openpyxl); CSV → one table block, dialect sniffed (stdlib `csv`).
+  name (openpyxl); CSV → one table block, dialect sniffed (stdlib `csv`);
+  TXT → one paragraph block, with UTF-8 and BOM-marked UTF-16/32 support
+  (stdlib decoding).
 - **Normalization** — NFC Unicode, control characters stripped, whitespace
   runs collapsed, empty blocks dropped. Runs **before** the content hash so
   trivial whitespace differences cannot defeat dedup.

@@ -43,14 +43,14 @@ app/
     ├── chunking.py    # Configurable, format-independent chunker
     ├── embeddings.py  # OpenAI text-embedding-3-small, batched
     ├── models.py      # Block / ExtractedDocument / Chunk
-    └── extractors/    # pdf.py, docx.py, xlsx.py, csv.py → ExtractedDocument
+    └── extractors/    # pdf.py, docx.py, xlsx.py, csv.py, txt.py → ExtractedDocument
 ```
 
 ## Ingestion flow
 
 `POST /documents` (multipart `file`) → 202 `{document_id, job_id}`:
 
-1. Validate extension against the allowlist (PDF, DOCX, XLSX, CSV) and cap size.
+1. Validate extension against the allowlist (PDF, DOCX, XLSX, CSV, TXT) and cap size.
 2. Stream to disk while computing SHA-256 → exact-file dedup by `file_hash`.
 3. Insert document (`processing`) + job (`pending`) atomically; return 202.
 4. Background task: extract → normalize → content-hash dedup (duplicate

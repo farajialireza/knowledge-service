@@ -37,6 +37,7 @@ flowchart LR
   | `.docx` | `application/vnd.openxmlformats-officedocument-wordprocessingml.document` |
   | `.xlsx` | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` |
   | `.csv`  | `text/csv` |
+  | `.txt`  | `text/plain` |
 
 - **حداکثر حجم**: با `MAX_UPLOAD_MB` (پیش‌فرض ۵۰ مگابایت) کنترل می‌شود و هنگام
   استریم فایل اعمال می‌گردد.
@@ -141,7 +142,8 @@ flowchart LR
   `Heading 1–6` و `Title`)، پاراگراف‌ها و جدول‌ها به ترتیب سند (python-docx)؛
   XLSX ← یک بلاک جدول به ازای هر شیت غیرخالی، نام شیت به‌عنوان section
   (openpyxl)؛ CSV ← یک بلاک جدول با تشخیص خودکار delimiter (ماژول استاندارد
-  `csv`).
+  `csv`)؛ TXT ← یک بلاک پاراگراف با پشتیبانی UTF-8 و فایل‌های UTF-16/32 دارای
+  BOM (با ماژول استاندارد).
 - **نرمال‌سازی** — یونیکد NFC، حذف کاراکترهای کنترلی، ادغام فاصله‌های پیاپی،
   حذف بلاک‌های خالی. این مرحله **قبل از** محاسبهٔ هش محتوا اجرا می‌شود تا تفاوت
  ‌های سطحی فضای خالی باعث شکست حذف تکراری نشوند.

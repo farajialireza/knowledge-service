@@ -11,6 +11,7 @@ ALLOWED_TYPES: dict[str, str] = {
     ".docx": "application/vnd.openxmlformats-officedocument-wordprocessingml.document",
     ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     ".csv": "text/csv",
+    ".txt": "text/plain",
 }
 
 
