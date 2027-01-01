@@ -29,7 +29,8 @@ app/
 │   ├── router.py      # Router aggregation
 │   └── routes/
 │       ├── health.py      # GET /health
-│       └── documents.py   # POST /documents (upload), GET /documents/{id} (status)
+│       ├── uploads.py     # POST /documents (file), POST /documents/text
+│       └── documents.py   # Listing, status, jobs and deletion
 ├── db/
 │   ├── pool.py        # AsyncConnectionPool creation
 │   └── health.py      # SELECT 1 liveness probe
@@ -43,14 +44,16 @@ app/
     ├── chunking.py    # Configurable, format-independent chunker
     ├── embeddings.py  # OpenAI text-embedding-3-small, batched
     ├── models.py      # Block / ExtractedDocument / Chunk
-    └── extractors/    # pdf.py, docx.py, xlsx.py, csv.py, txt.py → ExtractedDocument
+    └── extractors/    # pdf.py, docx.py, xlsx.py, csv.py, txt.py, markdown.py
 ```
 
 ## Ingestion flow
 
-`POST /documents` (multipart `file`) → 202 `{document_id, job_id}`:
+`POST /documents` (multipart `file`) or `POST /documents/text` (JSON text) →
+202 `{document_id, job_id}`:
 
-1. Validate extension against the allowlist (PDF, DOCX, XLSX, CSV, TXT) and cap size.
+1. Validate extension against the allowlist (PDF, DOCX, XLSX, CSV, TXT, Markdown)
+   or the direct-text request, and cap size.
 2. Stream to disk while computing SHA-256 → exact-file dedup by `file_hash`.
 3. Insert document (`processing`) + job (`pending`) atomically; return 202.
 4. Background task: extract → normalize → content-hash dedup (duplicate

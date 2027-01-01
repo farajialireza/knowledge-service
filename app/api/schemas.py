@@ -102,3 +102,15 @@ class DocumentStatusUpdateRequest(BaseModel):
     the ingestion pipeline and cannot be set manually."""
 
     status: Literal["active", "inactive"]
+
+
+class TextIngestionRequest(BaseModel):
+    """Text to ingest directly through the API, without an uploaded file."""
+
+    text: str = Field(min_length=1, description="Text content to ingest.")
+    name: str = Field(
+        default="text.txt",
+        min_length=1,
+        max_length=255,
+        description="Display name for the resulting document.",
+    )

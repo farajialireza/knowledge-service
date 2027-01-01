@@ -7,6 +7,7 @@ from pathlib import Path
 
 from app.ingestion.extractors import csv as csv_extractor
 from app.ingestion.extractors import docx as docx_extractor
+from app.ingestion.extractors import markdown as markdown_extractor
 from app.ingestion.extractors import pdf as pdf_extractor
 from app.ingestion.extractors import txt as txt_extractor
 from app.ingestion.extractors import xlsx as xlsx_extractor
@@ -26,6 +27,7 @@ _EXTRACTORS = {
     "application/vnd.openxmlformats-officedocument-wordprocessingml.document": docx_extractor.extract_docx,
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": xlsx_extractor.extract_xlsx,
     "text/csv": csv_extractor.extract_csv,
+    "text/markdown": markdown_extractor.extract_markdown,
     "text/plain": txt_extractor.extract_txt,
 }
 

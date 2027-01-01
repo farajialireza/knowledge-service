@@ -37,6 +37,7 @@ Interactive Swagger UI: `GET /docs`.
   | `.xlsx`   | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` |
   | `.csv`    | `text/csv` |
   | `.txt`    | `text/plain` |
+  | `.md`     | `text/markdown` |
 
 - **Size limit**: `MAX_UPLOAD_MB` (default 50 MB), enforced while streaming.
 - **Responses**:
@@ -52,6 +53,24 @@ Interactive Swagger UI: `GET /docs`.
   - `413` — file too large. `415` — unsupported type.
   - `500` — unexpected error (`{"detail": "Internal server error"}`;
     internals are logged server-side only).
+
+### `POST /documents/text` — ingest text directly
+
+Send JSON without uploading a file:
+
+```json
+{
+  "name": "meeting-notes.txt",
+  "text": "The text to ingest"
+}
+```
+
+Use a `.txt` or `.md` file name: `.md` runs the Markdown extractor (headings
+and paragraphs); `.txt` (or a name without an extension) stores plain text.
+Other extensions are rejected with `422`.
+
+The response and background-ingestion flow are the same as `POST /documents`.
+The configured `MAX_UPLOAD_MB` limit applies to the UTF-8 encoded text.
 
 ### `GET /documents/{document_id}` — status polling
 
@@ -139,7 +158,8 @@ leave a document retrievable as `active`.
   (python-docx); XLSX → one table block per non-empty sheet, section = sheet
   name (openpyxl); CSV → one table block, dialect sniffed (stdlib `csv`);
   TXT → one paragraph block, with UTF-8 and BOM-marked UTF-16/32 support
-  (stdlib decoding).
+  (stdlib decoding); Markdown → heading and paragraph blocks, using UTF-8
+  (stdlib parsing).
 - **Normalization** — NFC Unicode, control characters stripped, whitespace
   runs collapsed, empty blocks dropped. Runs **before** the content hash so
   trivial whitespace differences cannot defeat dedup.

@@ -16,15 +16,19 @@ logger = logging.getLogger(__name__)
 
 API_DESCRIPTION = """\
 AI knowledge base backend. Currently exposes the admin document ingestion
-pipeline: upload a file (PDF/DOCX/XLSX/CSV/TXT), and the service extracts,
-normalizes, chunks and embeds it asynchronously into PostgreSQL/pgvector.
+pipeline: upload a file (PDF/DOCX/XLSX/CSV/TXT/Markdown) or post text as JSON,
+and the service extracts, normalizes, chunks and embeds it asynchronously into
+PostgreSQL/pgvector.
 
 Interactive docs live at `/docs`; full pipeline documentation is in
 `docs/ingestion.en.md` (English) and `docs/ingestion.fa.md` (فارسی).
 """
 
 OPENAPI_TAGS = [
-    {"name": "documents", "description": "Admin document upload and ingestion status."},
+    {
+        "name": "documents",
+        "description": "Admin document upload, direct-text ingestion, and status.",
+    },
     {"name": "health", "description": "Service and database liveness."},
 ]
 
