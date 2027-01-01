@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     app_name: str = "ai-knowledge-service"
     environment: str = "development"
     log_level: str = "INFO"
+    allowed_origins: str = ""
 
     # PostgreSQL (schema/tables are managed externally; this service only
     # connects — it must never create or alter database objects).

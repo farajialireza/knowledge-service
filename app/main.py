@@ -3,12 +3,14 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.config import get_settings
 from app.db.pool import create_pool
 from app.exceptions import unhandled_exception_handler
 from app.logging_config import configure_logging
+from app.origins import AllowedOriginWebSocketMiddleware, _configured_origins
 
 logger = logging.getLogger(__name__)
 
@@ -56,6 +58,17 @@ def create_app() -> FastAPI:
         description=API_DESCRIPTION,
         openapi_tags=OPENAPI_TAGS,
         lifespan=lifespan,
+    )
+    app.add_middleware(
+        AllowedOriginWebSocketMiddleware,
+        settings=settings,
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_configured_origins(settings),
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
     app.include_router(api_router)
     app.add_exception_handler(Exception, unhandled_exception_handler)
